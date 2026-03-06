@@ -5,13 +5,16 @@ set -e
 
 NAME=${BACKUP_NAME:-backup}
 KEEP_LAST=${KEEP_LAST:-7}
-
 FILE_NAME="/tmp/${NAME}-$(date "+%Y-%m-%d_%H-%M-%S").tar.gz"
 
 if [ -z "${TARGET}" ]; then
   echo "TARGET env var is not set so we use the default value (/data)"
   TARGET=/data
 fi
+
+# default chunk size is 8Mb, increase for better R2 class A pricing
+aws configure set default.s3.multipart_chunksize 1GB
+aws configure set default.s3.multipart_threshold 1GB
 
 echo -e "archiving folders: ${TARGET}\n"
 tar -zcf "${FILE_NAME}" ${TARGET} \
