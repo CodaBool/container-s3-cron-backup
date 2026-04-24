@@ -28,12 +28,6 @@ aws s3 --endpoint-url ${R2_BUCKET_URL} cp "${FILE_NAME}" "s3://${BUCKET}"
 
 echo "removing local archive"
 rm "${FILE_NAME}"
-echo "done"
-
-if [ -n "${WEBHOOK_URL}" ]; then
-  echo "notifying webhook"
-  curl -m 10 --retry 5 "${WEBHOOK_URL}"
-fi
 
 echo "checking existing backups..."
 BACKUP_OBJECTS="$(
