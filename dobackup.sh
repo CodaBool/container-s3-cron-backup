@@ -47,7 +47,7 @@ if [ "$OBJECT_COUNT" -gt "$KEEP_LAST" ]; then
   printf "%s\n" "$BACKUP_OBJECTS" | head -n "$NUM_TO_DELETE" | while read -r obj; do
     [ -z "$obj" ] && continue
     echo "deleting $obj"
-    aws s3 --endpoint-url ${R2_BUCKET_URL} rm "${R2_BUCKET_URL}/backup/${obj}"
+    aws s3 --endpoint-url ${R2_BUCKET_URL} rm "s3://${BUCKET}/${obj}"
   done
 else
   echo "backup count ($OBJECT_COUNT) is within limit"
